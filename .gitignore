@@ -55,3 +55,7 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# Local configuration files containing secrets
+appsettings.Development.json
+appsettings.*.local.json

@@ -6,8 +6,12 @@
     </div>
 
     <main>
-        <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
+        <div class="top-row px-4 d-flex justify-content-end align-items-center gap-3">
+            <a href="guide">User Guide</a>
+            <button type="button" id="themeToggleBtn" class="btn btn-sm btn-outline-primary"
+                    onclick="window.toggleAppTheme()" aria-label="Toggle dark mode">
+                Dark Mode
+            </button>
         </div>
 
         <article class="content px-4">
@@ -21,3 +25,58 @@
     <a href="." class="reload">Reload</a>
     <span class="dismiss">🗙</span>
 </div>
+
+<script>
+    (function () {
+        function getSavedTheme() {
+            return localStorage.getItem('pm-theme')
+                || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        }
+
+        function applyTheme(theme) {
+            if (document.documentElement.getAttribute('data-bs-theme') !== theme) {
+                document.documentElement.setAttribute('data-bs-theme', theme);
+            }
+            const btn = document.getElementById('themeToggleBtn');
+            if (btn) {
+                const label = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+                if (btn.textContent !== label) {
+                    btn.textContent = label;
+                }
+                btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+            }
+        }
+
+        window.toggleAppTheme = function () {
+            const current = getSavedTheme();
+            const next = current === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('pm-theme', next);
+            applyTheme(next);
+        };
+
+        // Apply immediately on initial load
+        applyTheme(getSavedTheme());
+
+        // Re-apply after Blazor enhanced navigation or interactive DOM patching
+        if (!window._pmThemeBound) {
+            window._pmThemeBound = true;
+            document.addEventListener('DOMContentLoaded', function () {
+                applyTheme(getSavedTheme());
+            });
+            if (window.Blazor) {
+                window.Blazor.addEventListener('enhancedload', function () {
+                    applyTheme(getSavedTheme());
+                });
+            }
+            const observer = new MutationObserver(function () {
+                applyTheme(getSavedTheme());
+            });
+            observer.observe(document.documentElement, {
+                attributes: true,
+                attributeFilter: ['data-bs-theme'],
+                childList: true,
+                subtree: true
+            });
+        }
+    })();
+</script>

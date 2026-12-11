@@ -1,8 +1,21 @@
 ﻿@page "/Account/AccessDenied"
 
-<PageTitle>Access denied</PageTitle>
+<PageTitle>Access Denied - Personal Task Manager</PageTitle>
 
-<header>
-    <h1 class="text-danger">Access denied</h1>
-    <p class="text-danger">You do not have access to this resource.</p>
-</header>
+<div class="container py-4 py-md-5" style="max-width: 600px;">
+    <section class="card border-danger overflow-hidden" aria-labelledby="accessDeniedHeading">
+        <div class="card-header bg-danger text-white py-3 px-4">
+            <h1 id="accessDeniedHeading" class="h4 mb-0">Access Denied</h1>
+        </div>
+        <div class="card-body p-4">
+            <p class="mb-4" role="alert">
+                You do not have permission to access this resource. Please sign in with an authorized account or return
+                to your dashboard.
+            </p>
+            <div class="d-grid gap-2 d-sm-flex">
+                <a href="Account/Login" class="btn btn-primary">Log In</a>
+                <a href="" class="btn btn-outline-secondary">Return Home</a>
+            </div>
+        </div>
+    </section>
+</div>

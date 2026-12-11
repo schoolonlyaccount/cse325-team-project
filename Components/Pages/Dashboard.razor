@@ -1,0 +1,485 @@
+@page "/dashboard"
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.EntityFrameworkCore
+@using Team_Project.Data
+@using Team_Project.Models
+@attribute [Authorize]
+
+@inject ApplicationDbContext DbContext
+@inject UserManager<ApplicationUser> UserManager
+@inject AuthenticationStateProvider AuthStateProvider
+
+<PageTitle>Task Dashboard - Personal Task Manager</PageTitle>
+
+<div class="container mt-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <h1 class="h2 mb-0">My Task Dashboard</h1>
+        <span class="badge bg-primary fs-6" aria-live="polite">
+            @tasks.Count(t => !t.IsCompleted) Pending / @tasks.Count Total
+        </span>
+    </div>
+
+    <!-- User Feedback Banners for Errors and Confirmations -->
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <strong>Error:</strong> @errorMessage
+            <button type="button" class="btn-close" aria-label="Close error message"
+                    @onclick="() => errorMessage = null"></button>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(statusMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="status">
+            @statusMessage
+            <button type="button" class="btn-close" aria-label="Close status message"
+                    @onclick="() => statusMessage = null"></button>
+        </div>
+    }
+
+    <!-- Add New Task Form -->
+    <section class="card mb-4 shadow-sm" aria-labelledby="addTaskHeading">
+        <div class="card-body">
+            <h2 id="addTaskHeading" class="h5 card-title mb-3">Add a New Task</h2>
+            <EditForm Model="newTask" OnValidSubmit="AddTask" FormName="AddTaskForm">
+                <DataAnnotationsValidator />
+                <ValidationSummary class="text-danger" />
+
+                <div class="row g-3">
+                    <div class="col-12 col-md-4">
+                        <label for="newTaskTitle" class="form-label">Title</label>
+                        <InputText id="newTaskTitle" @bind-Value="newTask.Title" class="form-control"
+                                   placeholder="What needs to be done?" />
+                    </div>
+
+                    <div class="col-12 col-md-3">
+                        <label for="newTaskCategory" class="form-label">Category</label>
+                        <InputText id="newTaskCategory" @bind-Value="newTask.Category" class="form-control"
+                                   placeholder="Work, School, Personal..." />
+                    </div>
+
+                    <div class="col-6 col-md-2">
+                        <label for="newTaskPriority" class="form-label">Priority</label>
+                        <InputSelect id="newTaskPriority" @bind-Value="newTask.Priority" class="form-select">
+                            @foreach (var priority in Enum.GetValues<TaskPriority>())
+                            {
+                                <option value="@priority">@priority</option>
+                            }
+                        </InputSelect>
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <label for="newTaskDeadline" class="form-label">Deadline</label>
+                        <InputDate id="newTaskDeadline" @bind-Value="newTask.Deadline" class="form-control" />
+                    </div>
+
+                    <div class="col-12 col-md-9">
+                        <label for="newTaskDescription" class="form-label">Description (Optional)</label>
+                        <InputText id="newTaskDescription" @bind-Value="newTask.Description" class="form-control"
+                                   placeholder="Add notes, links, or assignment details..." />
+                    </div>
+
+                    <div class="col-12 col-md-3 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-100" disabled="@isBusy">
+                            @(isBusy ? "Saving..." : "Add Task")
+                        </button>
+                    </div>
+                </div>
+            </EditForm>
+        </div>
+    </section>
+
+    <!-- Filter Controls -->
+    <section class="row mb-3 g-2" aria-label="Filter tasks">
+        <div class="col-12 col-sm-6 col-md-3">
+            <select class="form-select" @bind="filterCategory" aria-label="Filter tasks by category">
+                <option value="All">All Categories</option>
+                @foreach (var cat in tasks.Select(t => t.Category).Where(c => !string.IsNullOrWhiteSpace(c)).Distinct())
+                {
+                    <option value="@cat">@cat</option>
+                }
+            </select>
+        </div>
+        <div class="col-12 col-sm-6 col-md-3">
+            <select class="form-select" @bind="filterStatus" aria-label="Filter tasks by completion status">
+                <option value="All">All Tasks</option>
+                <option value="Pending">Pending Only</option>
+                <option value="Completed">Completed Only</option>
+            </select>
+        </div>
+    </section>
+
+    <!-- Task List (Responsive table on desktop, stacked cards on mobile) -->
+    @if (isLoading)
+    {
+        <p role="status"><em>Loading your tasks...</em></p>
+    }
+    else if (!FilteredTasks.Any())
+    {
+        <div class="alert alert-info" role="status">No tasks match your current view. Add one above!</div>
+    }
+    else
+    {
+        <div>
+            <table class="table table-hover align-middle mobile-card-table">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col" style="width: 50px;">Done</th>
+                        <th scope="col">Task</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Priority</th>
+                        <th scope="col">Deadline</th>
+                        <th scope="col" class="text-end" style="width: 170px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var task in FilteredTasks)
+                    {
+                        var editDoneId = $"editDone_{task.Id}";
+                        var editLabel = $"Mark '{task.Title}' as completed";
+                        var saveLabel = $"Save changes to '{task.Title}'";
+                        var taskDoneId = $"taskDone_{task.Id}";
+                        var toggleLabel = $"Mark '{task.Title}' as {(task.IsCompleted ? "incomplete" : "completed")}";
+                        var editBtnLabel = $"Edit '{task.Title}'";
+                        var deleteBtnLabel = $"Delete '{task.Title}'";
+
+                        if (editingTask is not null && editingTask.Id == task.Id)
+                        {
+                            <!-- Inline Edit Row -->
+                            <tr>
+                                <td>
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="@editDoneId"
+                                               @bind="editingTask.IsCompleted" aria-label="@editLabel" />
+                                        <label class="form-check-label d-md-none" for="@editDoneId">Completed</label>
+                                    </div>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control form-control-sm mb-2" @bind="editingTask.Title"
+                                           aria-label="Edit task title" placeholder="Title" />
+                                    <input type="text" class="form-control form-control-sm" @bind="editingTask.Description"
+                                           aria-label="Edit task description" placeholder="Description (optional)" />
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control form-control-sm" @bind="editingTask.Category"
+                                           aria-label="Edit task category" placeholder="Category" />
+                                </td>
+                                <td>
+                                    <select class="form-select form-select-sm" @bind="editingTask.Priority"
+                                            aria-label="Edit task priority">
+                                        @foreach (var priority in Enum.GetValues<TaskPriority>())
+                                        {
+                                            <option value="@priority">@priority</option>
+                                        }
+                                    </select>
+                                </td>
+                                <td>
+                                    <InputDate @bind-Value="editingTask.Deadline" class="form-control form-control-sm"
+                                               aria-label="Edit task deadline" />
+                                </td>
+                                <td class="text-end">
+                                    <div class="table-action-group">
+                                        <button type="button" class="btn btn-sm btn-success me-1" @onclick="SaveEdit"
+                                                disabled="@isBusy" aria-label="@saveLabel">
+                                            Save
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-secondary" @onclick="CancelEdit"
+                                                disabled="@isBusy" aria-label="Cancel editing task">
+                                            Cancel
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            <!-- Standard Display Row -->
+                            <tr class="@(task.IsCompleted ? "text-muted" : "")">
+                                <td>
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="@taskDoneId" checked="@task.IsCompleted"
+                                               disabled="@isBusy" aria-label="@toggleLabel" @onchange="() => ToggleTask(task)" />
+                                        <label class="form-check-label d-md-none" for="@taskDoneId">
+                                            @(task.IsCompleted ? "Completed" : "Mark Complete")
+                                        </label>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="@(task.IsCompleted ? "text-decoration-line-through" : "fw-semibold")">
+                                        @task.Title
+                                    </div>
+                                    @if (!string.IsNullOrWhiteSpace(task.Description))
+                                    {
+                                        <small class="text-muted d-block">@task.Description</small>
+                                    }
+                                </td>
+                                <td>
+                                    <span class="badge bg-dark">@task.Category</span>
+                                </td>
+                                <td>
+                                    <span class="badge @GetPriorityBadge(task.Priority)">
+                                        @task.Priority
+                                    </span>
+                                </td>
+                                <td>
+                                    @if (task.Deadline.HasValue)
+                                    {
+                                        var isOverdue = !task.IsCompleted && task.Deadline.Value.Date < DateTime.UtcNow.Date;
+                                        <span class="@(isOverdue ? "text-danger fw-bold" : "")">
+                                            @task.Deadline.Value.ToString("MMM dd, yyyy")
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">—</span>
+                                    }
+                                </td>
+                                <td class="text-end">
+                                    <div class="table-action-group">
+                                        <button type="button" class="btn btn-sm btn-outline-primary me-1" disabled="@isBusy"
+                                                aria-label="@editBtnLabel" @onclick="() => StartEdit(task)">
+                                            Edit
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger" disabled="@isBusy"
+                                                aria-label="@deleteBtnLabel" @onclick="() => DeleteTask(task)">
+                                            Delete
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@code {
+    private List<TaskItem> tasks = new();
+    private TaskItem newTask = new();
+    private TaskItem? editingTask;
+    private string? currentUserId;
+    private bool isLoading = true;
+    private bool isBusy = false;
+    private string? errorMessage;
+    private string? statusMessage;
+
+    private string filterCategory = "All";
+    private string filterStatus = "All";
+
+    private IEnumerable<TaskItem> FilteredTasks => tasks
+        .Where(t => filterCategory == "All" || t.Category == filterCategory)
+        .Where(t => filterStatus == "All"
+                 || (filterStatus == "Pending" && !t.IsCompleted)
+                 || (filterStatus == "Completed" && t.IsCompleted));
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+            var user = authState.User;
+
+            if (user.Identity?.IsAuthenticated == true)
+            {
+                currentUserId = UserManager.GetUserId(user);
+                await LoadTasks();
+            }
+        }
+        catch (Exception)
+        {
+            errorMessage = "Unable to connect to the database to load your tasks. Please refresh and try again.";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task LoadTasks()
+    {
+        if (string.IsNullOrEmpty(currentUserId)) return;
+
+        // Scope query strictly to currentUserId to prevent cross-account data exposure
+        tasks = await DbContext.Tasks
+            .Where(t => t.UserId == currentUserId)
+            .OrderBy(t => t.IsCompleted)
+            .ThenByDescending(t => t.Priority)
+            .ThenBy(t => t.Deadline ?? DateTime.MaxValue)
+            .ToListAsync();
+    }
+
+    private async Task AddTask()
+    {
+        if (string.IsNullOrEmpty(currentUserId) || isBusy) return;
+
+        isBusy = true;
+        errorMessage = null;
+        statusMessage = null;
+
+        try
+        {
+            newTask.UserId = currentUserId;
+            newTask.CreatedAt = DateTime.UtcNow;
+
+            if (string.IsNullOrWhiteSpace(newTask.Category))
+            {
+                newTask.Category = "General";
+            }
+
+            // Npgsql requires DateTimeKind.Utc when writing to PostgreSQL 'timestamp with time zone' columns
+            if (newTask.Deadline.HasValue)
+            {
+                newTask.Deadline = DateTime.SpecifyKind(newTask.Deadline.Value, DateTimeKind.Utc);
+            }
+
+            DbContext.Tasks.Add(newTask);
+            await DbContext.SaveChangesAsync();
+
+            newTask = new TaskItem();
+            statusMessage = "Task added successfully.";
+            await LoadTasks();
+        }
+        catch (DbUpdateException)
+        {
+            errorMessage = "Could not save your new task to the database. Please check your connection and try again.";
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private void StartEdit(TaskItem task)
+    {
+        errorMessage = null;
+        statusMessage = null;
+
+        // Clone the task into a temporary object so canceling discards unsaved edits cleanly
+        editingTask = new TaskItem
+        {
+            Id = task.Id,
+            Title = task.Title,
+            Description = task.Description,
+            Category = task.Category,
+            Priority = task.Priority,
+            Deadline = task.Deadline,
+            IsCompleted = task.IsCompleted,
+            UserId = task.UserId
+        };
+    }
+
+    private void CancelEdit() => editingTask = null;
+
+    private async Task SaveEdit()
+    {
+        if (editingTask is null || isBusy) return;
+
+        if (string.IsNullOrWhiteSpace(editingTask.Title))
+        {
+            errorMessage = "Task title cannot be empty.";
+            return;
+        }
+
+        isBusy = true;
+        errorMessage = null;
+        statusMessage = null;
+
+        try
+        {
+            var existingTask = await DbContext.Tasks
+                .FirstOrDefaultAsync(t => t.Id == editingTask.Id && t.UserId == currentUserId);
+
+            if (existingTask is null)
+            {
+                errorMessage = "This task no longer exists or could not be accessed.";
+                editingTask = null;
+                return;
+            }
+
+            existingTask.Title = editingTask.Title.Trim();
+            existingTask.Description = string.IsNullOrWhiteSpace(editingTask.Description) ? null : editingTask.Description.Trim();
+            existingTask.Category = string.IsNullOrWhiteSpace(editingTask.Category) ? "General" : editingTask.Category.Trim();
+            existingTask.Priority = editingTask.Priority;
+            existingTask.IsCompleted = editingTask.IsCompleted;
+            existingTask.Deadline = editingTask.Deadline.HasValue
+                ? DateTime.SpecifyKind(editingTask.Deadline.Value, DateTimeKind.Utc)
+                : null;
+
+            await DbContext.SaveChangesAsync();
+            editingTask = null;
+            statusMessage = "Task updated.";
+            await LoadTasks();
+        }
+        catch (DbUpdateException)
+        {
+            errorMessage = "Failed to update the task. Please try again.";
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private async Task ToggleTask(TaskItem task)
+    {
+        if (isBusy) return;
+
+        isBusy = true;
+        errorMessage = null;
+
+        try
+        {
+            task.IsCompleted = !task.IsCompleted;
+            await DbContext.SaveChangesAsync();
+            await LoadTasks();
+        }
+        catch (DbUpdateException)
+        {
+            task.IsCompleted = !task.IsCompleted;
+            errorMessage = "Unable to update task completion status. Please try again.";
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private async Task DeleteTask(TaskItem task)
+    {
+        if (isBusy) return;
+
+        isBusy = true;
+        errorMessage = null;
+        statusMessage = null;
+
+        try
+        {
+            DbContext.Tasks.Remove(task);
+            await DbContext.SaveChangesAsync();
+            tasks.Remove(task);
+            statusMessage = "Task deleted.";
+        }
+        catch (DbUpdateException)
+        {
+            errorMessage = "Could not delete the task. Please refresh and try again.";
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    // High-contrast badge pairings chosen to satisfy WCAG 2.2 Level AA contrast ratios
+    private string GetPriorityBadge(TaskPriority priority) => priority switch
+    {
+        TaskPriority.High => "bg-danger text-white",
+        TaskPriority.Medium => "bg-warning text-dark",
+        TaskPriority.Low => "bg-info text-dark",
+        _ => "bg-dark text-white"
+    };
+}

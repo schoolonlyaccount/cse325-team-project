@@ -1,7 +1,21 @@
 ﻿@page "/Account/InvalidUser"
 
-<PageTitle>Invalid user</PageTitle>
+<PageTitle>Invalid User - Personal Task Manager</PageTitle>
 
-<h3>Invalid user</h3>
-
-<StatusMessage />
+<div class="container py-4 py-md-5" style="max-width: 600px;">
+    <section class="card overflow-hidden" aria-labelledby="invalidUserHeading">
+        <div class="card-header py-3 px-4">
+            <h1 id="invalidUserHeading" class="h4 mb-0">Invalid User</h1>
+        </div>
+        <div class="card-body p-4">
+            <StatusMessage />
+            <p class="text-body-secondary mb-4">
+                We could not verify your user account session. Please sign in again to continue.
+            </p>
+            <div class="d-grid gap-2 d-sm-flex">
+                <a href="Account/Login" class="btn btn-primary">Log In</a>
+                <a href="" class="btn btn-outline-secondary">Return Home</a>
+            </div>
+        </div>
+    </section>
+</div>

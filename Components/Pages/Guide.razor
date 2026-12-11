@@ -1,0 +1,112 @@
+@page "/guide"
+
+<PageTitle>User Guide - Personal Task Manager</PageTitle>
+
+<div class="container mt-3 mt-md-4 mb-5" style="max-width: 900px;">
+    <header class="mb-4 pb-3 border-bottom">
+        <h1 class="h2 fw-bold mb-1">User Guide</h1>
+        <p class="text-body-secondary mb-0">
+            Learn how to create an account, organize responsibilities, and manage your daily tasks.
+        </p>
+    </header>
+
+    <!-- Quick Navigation -->
+    <nav aria-label="User guide sections" class="card mb-4">
+        <div class="card-body py-2 px-3 d-flex flex-wrap align-items-center gap-2 gap-md-3">
+            <span class="fw-semibold text-body-secondary small text-uppercase">Jump to:</span>
+            <a href="guide#getting-started" class="text-accent fw-medium text-decoration-none">1. Getting Started</a>
+            <a href="guide#managing-tasks" class="text-accent fw-medium text-decoration-none">2. Managing Tasks</a>
+            <a href="guide#filtering" class="text-accent fw-medium text-decoration-none">3. Filtering &amp; Sorting</a>
+            <a href="guide#accessibility" class="text-accent fw-medium text-decoration-none">4. Accessibility &amp;
+                Tips</a>
+            </div>
+        </nav>
+
+        <!-- Section 1: Getting Started -->
+        <section id="getting-started" class="mb-4" aria-labelledby="heading-start">
+            <h2 id="heading-start" class="h4 fw-bold mb-3">1. Getting Started</h2>
+            <div class="card">
+                <div class="card-body p-3 p-md-4">
+                    <h3 class="h6 fw-bold text-accent">Creating an Account</h3>
+                    <ol class="mb-4">
+                        <li class="mb-1">Click <strong>Register</strong> in the navigation menu.</li>
+                        <li class="mb-1">Enter a valid <strong>Email Address</strong> and a strong <strong>Password</strong>
+                            (including uppercase, lowercase, a number, and a special character).</li>
+                            <li>Submit the form to create your private workspace. Every task you create is securely tied to your
+                                account.</li>
+                            </ol>
+
+                            <h3 class="h6 fw-bold text-accent">Logging In &amp; Out</h3>
+                            <ul class="mb-0">
+                                <li class="mb-1"><strong>Log In:</strong> Select <strong>Login</strong> from the menu and enter your
+                                    credentials.</li>
+                                    <li><strong>Log Out:</strong> Click <strong>Logout</strong> in the menu whenever you finish using a
+                                        shared device.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Section 2: Managing Tasks -->
+                        <section id="managing-tasks" class="mb-4" aria-labelledby="heading-tasks">
+                            <h2 id="heading-tasks" class="h4 fw-bold mb-3">2. Managing Tasks on the Dashboard</h2>
+                            <div class="card">
+                                <div class="card-body p-3 p-md-4">
+                                    <h3 class="h6 fw-bold text-accent">Adding a New Task</h3>
+                                    <p>Open the <a href="dashboard" class="text-accent fw-medium">Dashboard</a> and fill out the <strong>Add
+                                        a New Task</strong> form:</p>
+                                        <ul class="mb-4">
+                                            <li class="mb-1"><strong>Title (Required):</strong> A clear name for your task or assignment.</li>
+                                            <li class="mb-1"><strong>Category (Optional):</strong> A label such as <em>School</em>,
+                                                <em>Work</em>, or <em>Personal</em> (defaults to <code>General</code>).</li>
+                                                <li class="mb-1"><strong>Priority:</strong> Choose <strong>Low</strong>, <strong>Medium</strong>, or
+                                                    <strong>High</strong>.</li>
+                                                    <li class="mb-1"><strong>Deadline (Optional):</strong> Pick a target due date. Overdue tasks appear
+                                                        in bold red text automatically.</li>
+                                                        <li><strong>Description (Optional):</strong> Add extra context, links, or notes.</li>
+                                                    </ul>
+
+                                                    <h3 class="h6 fw-bold text-accent">Completing, Editing &amp; Deleting</h3>
+                                                    <ul class="mb-0">
+                                                        <li class="mb-1"><strong>Complete:</strong> Check the box in the <strong>Done</strong> column to
+                                                            mark a task finished.</li>
+                                                            <li class="mb-1"><strong>Edit Inline:</strong> Click <strong>Edit</strong> on any task to update
+                                                                fields directly in place, then click <strong>Save</strong> or <strong>Cancel</strong>.</li>
+                                                                <li><strong>Delete:</strong> Click <strong>Delete</strong> to remove tasks you no longer need.</li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </section>
+
+                                                <!-- Section 3: Filtering -->
+                                                <section id="filtering" class="mb-4" aria-labelledby="heading-filter">
+                                                    <h2 id="heading-filter" class="h4 fw-bold mb-3">3. Filtering &amp; Sorting</h2>
+                                                    <div class="card">
+                                                        <div class="card-body p-3 p-md-4">
+                                                            <p class="mb-0">
+                                                                Tasks are automatically sorted with incomplete items first, ordered by <strong>Priority</strong> and
+                                                                <strong>Deadline</strong>.
+                                                                Use the <strong>Category</strong> and <strong>Completion Status</strong> dropdowns above the task
+                                                                list to focus on specific items.
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </section>
+
+                                                <!-- Section 4: Accessibility -->
+                                                <section id="accessibility" class="mb-4" aria-labelledby="heading-a11y">
+                                                    <h2 id="heading-a11y" class="h4 fw-bold mb-3">4. Accessibility &amp; Device Compatibility</h2>
+                                                    <div class="card">
+                                                        <div class="card-body p-3 p-md-4">
+                                                            <ul class="mb-0">
+                                                                <li class="mb-1"><strong>Mobile, Tablet &amp; Desktop Ready:</strong> Tables and forms automatically
+                                                                    adapt to any screen size without horizontal scrolling.</li>
+                                                                    <li class="mb-1"><strong>Light &amp; Dark Themes:</strong> Use the theme toggle in the top bar to
+                                                                        switch between Light Mode and Dark Mode across all pages.</li>
+                                                                        <li><strong>Keyboard Navigation:</strong> All inputs, checkboxes, and buttons can be navigated using
+                                                                            <code>Tab</code>, <code>Space</code>, and <code>Enter</code>.</li>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                            </section>
+                                                        </div>

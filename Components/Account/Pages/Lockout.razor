@@ -1,8 +1,21 @@
 ﻿@page "/Account/Lockout"
 
-<PageTitle>Locked out</PageTitle>
+<PageTitle>Account Locked Out - Personal Task Manager</PageTitle>
 
-<header>
-    <h1 class="text-danger">Locked out</h1>
-    <p class="text-danger" role="alert">This account has been locked out, please try again later.</p>
-</header>
+<div class="container py-4 py-md-5" style="max-width: 600px;">
+    <section class="card border-warning overflow-hidden" aria-labelledby="lockoutHeading">
+        <div class="card-header bg-warning text-dark py-3 px-4">
+            <h1 id="lockoutHeading" class="h4 mb-0">Account Locked Out</h1>
+        </div>
+        <div class="card-body p-4">
+            <p class="mb-4" role="alert">
+                This account has been temporarily locked out due to multiple failed sign-in attempts. Please try again
+                later.
+            </p>
+            <div class="d-grid gap-2 d-sm-flex">
+                <a href="" class="btn btn-primary">Return Home</a>
+                <a href="guide" class="btn btn-outline-secondary">User Guide</a>
+            </div>
+        </div>
+    </section>
+</div>

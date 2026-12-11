@@ -1,0 +1,393 @@
+/* ==========================================================================
+   Personal Task Manager - Professional Slate & Indigo Theme (WCAG 2.2 AA)
+   Responsive across Mobile (<768px), Tablet (768px-1024px), and Desktop
+   ========================================================================== */
+
+:root {
+    --pm-brand-primary: #1e293b;
+    /* Deep Slate Navy */
+    --pm-brand-dark: #0f172a;
+    /* Midnight Slate */
+    --pm-brand-light: #f1f5f9;
+    /* Soft Cool Gray */
+    --pm-accent-primary: #2563eb;
+    /* Crisp Royal Indigo/Blue */
+    --pm-accent-hover: #1d4ed8;
+    /* Deep Accent Hover */
+    --pm-surface-bg: #f8fafc;
+    /* Clean Off-White Canvas */
+    --pm-card-bg: #ffffff;
+    /* Pure White Surface */
+    --pm-border-color: #e2e8f0;
+    /* Subtle Slate Border */
+    --pm-text-main: #0f172a;
+    /* High-Contrast Slate Text */
+    --pm-text-muted: #475569;
+    /* Accessible Muted Slate */
+}
+
+[data-bs-theme="dark"] {
+    --pm-brand-primary: #0f172a;
+    --pm-brand-dark: #020617;
+    --pm-brand-light: #1e293b;
+    --pm-accent-primary: #3b82f6;
+    --pm-accent-hover: #60a5fa;
+    --pm-surface-bg: #0b1120;
+    --pm-card-bg: #111827;
+    --pm-border-color: #1e293b;
+    --pm-text-main: #f8fafc;
+    --pm-text-muted: #94a3b8;
+}
+
+/* ==========================================================================
+   Global Layout & Horizontal Scroll Prevention
+   ========================================================================== */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+    background-color: var(--pm-surface-bg);
+    color: var(--pm-text-main);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+}
+
+.page,
+main,
+article.content {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   Sidebar & Top Navigation Bar
+   ========================================================================== */
+.sidebar {
+    background: linear-gradient(180deg, var(--pm-brand-dark) 0%, var(--pm-brand-primary) 100%) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.top-row {
+    background-color: var(--pm-brand-dark) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+main>.top-row {
+    background-color: var(--pm-card-bg) !important;
+    border-bottom: 1px solid var(--pm-border-color) !important;
+}
+
+.nav-scrollable .nav-link {
+    color: #cbd5e1 !important;
+    border-radius: 0.5rem;
+    margin: 0.15rem 0.5rem;
+    padding: 0.65rem 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-scrollable .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+}
+
+.nav-scrollable .nav-link.active {
+    background-color: var(--pm-accent-primary) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+}
+
+/* ==========================================================================
+   Cards, Hero Section & Surfaces
+   ========================================================================== */
+.card {
+    background-color: var(--pm-card-bg);
+    border: 1px solid var(--pm-border-color);
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+
+.card-header {
+    background-color: var(--pm-brand-primary) !important;
+    color: #ffffff !important;
+    border-top-left-radius: 0.75rem !important;
+    border-top-right-radius: 0.75rem !important;
+    border-bottom: 1px solid var(--pm-border-color);
+    font-weight: 600;
+}
+
+.hero-banner {
+    background: linear-gradient(135deg, var(--pm-brand-dark) 0%, #1e3a8a 100%);
+    color: #ffffff;
+    border-radius: 1rem;
+    padding: 3rem 2.25rem;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+}
+
+.text-brand-dark {
+    color: #0f172a !important;
+}
+
+.text-accent {
+    color: var(--pm-accent-primary) !important;
+}
+
+/* ==========================================================================
+   Buttons & Interactive Controls (WCAG 2.2 AA Contrast)
+   ========================================================================== */
+.btn {
+    border-radius: 0.5rem;
+    font-weight: 600;
+    padding: 0.5rem 1.1rem;
+    transition: all 0.15s ease;
+}
+
+.btn-sm {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+.btn-primary {
+    background-color: var(--pm-accent-primary) !important;
+    border-color: var(--pm-accent-primary) !important;
+    color: #ffffff !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--pm-accent-hover) !important;
+    border-color: var(--pm-accent-hover) !important;
+}
+
+.btn-success {
+    background-color: #15803d !important;
+    border-color: #15803d !important;
+    color: #ffffff !important;
+}
+
+.btn-success:hover,
+.btn-success:focus {
+    background-color: #166534 !important;
+    border-color: #166534 !important;
+}
+
+.btn-outline-primary {
+    color: var(--pm-accent-primary) !important;
+    border-color: var(--pm-accent-primary) !important;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--pm-accent-primary) !important;
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Account Settings (/Account/Manage) Navigation & Floating Label Fixes
+   ========================================================================== */
+.nav-pills .nav-link {
+    color: var(--pm-text-main);
+    border-radius: 0.5rem;
+    font-weight: 500;
+}
+
+.nav-pills .nav-link.active {
+    background-color: var(--pm-accent-primary) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+/* Fix floating label overlap on .NET 10 Identity forms using .form-label */
+.form-floating {
+    position: relative;
+}
+
+.form-floating>.form-control,
+.form-floating>.form-select {
+    height: calc(3.65rem + 2px) !important;
+    padding: 1.65rem 0.85rem 0.45rem !important;
+}
+
+.form-floating>label,
+.form-floating>.form-label {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    height: 100%;
+    padding: 1rem 0.85rem !important;
+    margin-bottom: 0 !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    border: 1px solid transparent;
+    transform-origin: 0 0;
+    transition: opacity 0.1s ease-in-out, transform 0.1s ease-in-out;
+    color: var(--pm-text-muted);
+}
+
+.form-floating>.form-control::placeholder {
+    color: transparent !important;
+}
+
+.form-floating>.form-control:focus::placeholder {
+    color: #94a3b8 !important;
+}
+
+.form-floating>.form-control:focus~label,
+.form-floating>.form-control:focus~.form-label,
+.form-floating>.form-control:not(:placeholder-shown)~label,
+.form-floating>.form-control:not(:placeholder-shown)~.form-label,
+.form-floating>.form-select~label,
+.form-floating>.form-select~.form-label {
+    opacity: 0.85;
+    transform: scale(0.82) translateY(-0.55rem) translateX(0.15rem) !important;
+}
+
+/* Spacing between Download and Delete buttons on Personal Data */
+form[action*="DownloadPersonalData"] {
+    display: inline-block;
+    margin-right: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+form[action*="DownloadPersonalData"]+p,
+form[action*="DownloadPersonalData"]~a.btn {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   Action Button Group Spacing (Prevents Touching Vertically or Horizontally)
+   ========================================================================== */
+.table-action-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+/* ==========================================================================
+   Dashboard Table Surface & Header Theme Adaptation
+   ========================================================================== */
+.mobile-card-table {
+    --bs-table-bg: transparent !important;
+    --bs-table-accent-bg: transparent !important;
+    --bs-table-hover-bg: transparent !important;
+    --bs-table-striped-bg: transparent !important;
+}
+
+.mobile-card-table>thead.table-light,
+.mobile-card-table>thead.table-light>tr>th {
+    background-color: var(--pm-brand-light) !important;
+    color: var(--pm-text-main) !important;
+    border-bottom: 1px solid var(--pm-border-color) !important;
+}
+
+.mobile-card-table>tbody>tr>td {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* ==========================================================================
+   Tablet Responsiveness (768px - 1024px)
+   ========================================================================== */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .hero-banner {
+        padding: 2.25rem 1.75rem;
+    }
+
+    .table th,
+    .table td {
+        padding: 0.65rem 0.5rem;
+        font-size: 0.925rem;
+    }
+
+    .table-action-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* ==========================================================================
+   Mobile Responsiveness (< 768px) - Stacked Cards & Touch-Friendly Spacing
+   ========================================================================== */
+@media (max-width: 767.98px) {
+    article.content {
+        padding-left: 0.85rem !important;
+        padding-right: 0.85rem !important;
+    }
+
+    .hero-banner {
+        padding: 1.75rem 1.25rem;
+        text-align: center;
+    }
+
+    .hero-banner .d-flex {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 0.75rem !important;
+    }
+
+    /* Ensure vertical button stacks always have breathing room */
+    .d-grid .btn+.btn,
+    .d-flex.flex-column .btn+.btn,
+    .btn-group-vertical .btn+.btn {
+        margin-top: 0.65rem;
+    }
+
+    /* Convert wide Dashboard table into stacked mobile task cards */
+    .mobile-card-table thead {
+        display: none;
+    }
+
+    .mobile-card-table,
+    .mobile-card-table tbody,
+    .mobile-card-table tr,
+    .mobile-card-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .mobile-card-table tr {
+        background-color: var(--pm-card-bg);
+        border: 1px solid var(--pm-border-color);
+        border-radius: 0.75rem;
+        margin-bottom: 1rem;
+        padding: 0.85rem;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    .mobile-card-table td {
+        border: none !important;
+        background-color: transparent !important;
+        padding: 0.35rem 0 !important;
+        text-align: left !important;
+    }
+
+    .table-action-group {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+        padding-top: 0.65rem;
+        border-top: 1px solid var(--pm-border-color);
+    }
+
+    .table-action-group .btn {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   High-Visibility Keyboard Focus Ring (WCAG 2.2 Level AA)
+   ========================================================================== */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--pm-accent-primary) !important;
+    outline-offset: 2px !important;
+}

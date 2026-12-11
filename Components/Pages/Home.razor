@@ -1,7 +1,102 @@
 ﻿@page "/"
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Home - Personal Task Manager</PageTitle>
 
-<h1>Hello, world!</h1>
+<div class="container mt-3 mt-md-4 mb-5">
+    <!-- Hero Banner -->
+    <section class="hero-banner mb-5 text-white" aria-labelledby="heroHeading">
+        <div class="row align-items-center">
+            <div class="col-lg-9 col-xl-8">
+                <h1 id="heroHeading" class="display-5 fw-bold mb-3">Personal Task Manager</h1>
+                <p class="lead mb-4 text-white-50" style="color: rgba(255, 255, 255, 0.9) !important;">
+                    Keep all your assignments, work deadlines, and daily responsibilities in one secure,
+                    distraction-free workspace.
+                </p>
 
-Welcome to your new app.
+                <AuthorizeView>
+                    <Authorized>
+                        <div class="d-grid gap-2 d-sm-flex flex-wrap align-items-center">
+                            <a href="dashboard" class="btn btn-primary btn-lg px-4">
+                                Go to My Dashboard
+                            </a>
+                            <a href="guide" class="btn btn-outline-light btn-lg px-4">
+                                Read User Guide
+                            </a>
+                        </div>
+                    </Authorized>
+                    <NotAuthorized>
+                        <div class="d-grid gap-2 d-sm-flex flex-wrap align-items-center">
+                            <a href="Account/Register" class="btn btn-primary btn-lg px-4">
+                                Get Started Free
+                            </a>
+                            <a href="Account/Login" class="btn btn-outline-light btn-lg px-4">
+                                Log In
+                            </a>
+                            <a href="guide" class="btn btn-link text-white text-decoration-underline px-sm-3">
+                                How It Works
+                            </a>
+                        </div>
+                    </NotAuthorized>
+                </AuthorizeView>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Highlights -->
+    <section aria-labelledby="featuresHeading">
+        <div class="mb-4">
+            <h2 id="featuresHeading" class="h4 fw-bold mb-1">Everything You Need to Stay on Track</h2>
+            <p class="text-body-secondary mb-0">Built for students, professionals, and anyone managing daily goals.</p>
+        </div>
+
+        <div class="row g-3 g-md-4">
+            <div class="col-12 col-md-4">
+                <div class="card h-100">
+                    <div class="card-body p-4">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary bg-opacity-10 text-accent fw-bold mb-3"
+                             style="width: 44px; height: 44px;" aria-hidden="true">
+                            01
+                        </div>
+                        <h3 class="h5 fw-bold mb-2">Priorities &amp; Deadlines</h3>
+                        <p class="text-body-secondary mb-0">
+                            Assign Low, Medium, or High priority levels and due dates so urgent tasks automatically rise
+                            to the top.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card h-100">
+                    <div class="card-body p-4">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary bg-opacity-10 text-accent fw-bold mb-3"
+                             style="width: 44px; height: 44px;" aria-hidden="true">
+                            02
+                        </div>
+                        <h3 class="h5 fw-bold mb-2">Categories &amp; Filtering</h3>
+                        <p class="text-body-secondary mb-0">
+                            Group responsibilities into custom categories like School, Work, or Personal and filter your
+                            list in seconds.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card h-100">
+                    <div class="card-body p-4">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary bg-opacity-10 text-accent fw-bold mb-3"
+                             style="width: 44px; height: 44px;" aria-hidden="true">
+                            03
+                        </div>
+                        <h3 class="h5 fw-bold mb-2">Private &amp; Accessible</h3>
+                        <p class="text-body-secondary mb-0">
+                            Your tasks are tied strictly to your personal account and designed to work smoothly across
+                            desktop, tablet, and mobile.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
